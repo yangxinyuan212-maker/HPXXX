@@ -72,6 +72,9 @@ function App() {
       tournamentDate:"2027-03-15",
       maxPlayers:16}]
   function addMember(){
+      if(!newName || !newGender || !newGrade || !newLevel || !newEmail){
+          alert("Please fill in all fields!")
+          return}
       const newMember = {
           name: newName,
           gender: newGender,
@@ -407,11 +410,19 @@ function App() {
              onChange={(e)=>setNewName(e.target.value)}
              />
              <br/><br/>
-             <input
-             placeholder="Gender"
+             <select
              value={newGender}
              onChange={(e)=>setNewGender(e.target.value)}
-             />
+             >
+             <option value="">Select Gender</option>
+             <option value="Male">Male</option>
+             <option value="Female">Female</option>
+             </select>
+             <br/><br/>
+             <input
+             placeholder="Grade"
+             value={newGrade}
+             onChange={(e)=>setNewGrade(e.target.value)}/>
              <br/><br/>
              <input
              placeholder="Level"
@@ -1009,10 +1020,14 @@ function App() {
         value = {newName}
         onChange = {(e) => setNewName(e.target.value)}/>
         <br/><br/>
-        <input
-        placeholder = "Gender"
-        value = {newGender}
-        onChange = {(e) => setNewGender(e.target.value)}/>
+        <select
+        value={newGender}
+        onChange={(e)=>setNewGender(e.target.value)}
+        >
+        <option value="">Select Gender</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        </select>
         <br/><br/>
         <input
         placeholder = "Grade"
